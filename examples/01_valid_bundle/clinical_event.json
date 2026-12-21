@@ -1,0 +1,32 @@
+{
+  "ai_review_attestation": {
+    "ai_assisted": false,
+    "review_method": "direct_clinician_entry",
+    "reviewed_at_utc": "2026-12-21T15:00:00Z",
+    "reviewed_by_human": true
+  },
+  "alg_version": "es256-sha256-v1",
+  "canonical_fhir_sha256": "c14322ce3a763fb4d5bf4a9e9e0a381564db57fc6e293ea087894a80377e448e",
+  "change_reason": null,
+  "clinical_rule_ref": null,
+  "clinician_signature": {
+    "algorithm": "ES256",
+    "key_id": "sandbox-clinician-es256-01",
+    "signature": "1V6T6-yPLoxe50jG4ay0RiBmzCZeor7JffQkQThncOkUgmuCk8qe0vg46lz71-I4OMkIjEyqGz0Xxrdn6W4HAw",
+    "signed_at_utc": "2026-12-21T15:00:00Z"
+  },
+  "domain": "nutrition",
+  "encrypted_payload_ref": "sandbox://synthetic/envelopes/0001.enc",
+  "event_hash": "38175ce563f01e3543713093a47708acb7d514b1396041500adfb1f5adfc9e21",
+  "event_id": "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb",
+  "fhir_profile": "urn:nutriplace:protocolo:v1:perfil:ObservationNutricion",
+  "fhir_resource_type": "Observation",
+  "operation": "create",
+  "patient_pseudonym_hash": "f351ad5271b327625ae203684d356faf8e1849f5e86fe78534a8d8334cb2c002",
+  "payload_sha256": "c14322ce3a763fb4d5bf4a9e9e0a381564db57fc6e293ea087894a80377e448e",
+  "prev_event_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+  "seq": 1,
+  "source_record_sha256": null,
+  "supersedes_event_id": null,
+  "timestamp_utc": "2026-12-21T15:00:00Z"
+}

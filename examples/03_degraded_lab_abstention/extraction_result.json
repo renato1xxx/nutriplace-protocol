@@ -1,0 +1,90 @@
+{
+  "abstencion": [
+    {
+      "clave": "ferritina",
+      "dataAbsentReason": "unknown",
+      "motivo": "region_ocluida_en_escaneo",
+      "politica": "sin_dato_nunca_cero"
+    }
+  ],
+  "biomarcadores": [
+    {
+      "alias_exacto": true,
+      "bbox": [
+        48,
+        210,
+        412,
+        232
+      ],
+      "clave": "glucosa",
+      "dataAbsentReason": null,
+      "loinc": "2345-7",
+      "nombre": "Glucosa en ayunas",
+      "operador": "=",
+      "p_confianza": 0.96,
+      "page": 1,
+      "quote_ok": true,
+      "requiere_revision": false,
+      "ucum": "mg/dL",
+      "unidad_cruda": "mg/dL",
+      "valor": 92.0,
+      "valor_crudo": "92"
+    },
+    {
+      "alias_exacto": true,
+      "bbox": [
+        48,
+        286,
+        412,
+        308
+      ],
+      "clave": "ferritina",
+      "dataAbsentReason": "unknown",
+      "loinc": "2276-4",
+      "motivo_abstencion": "region_ocluida_en_escaneo",
+      "nombre": "Ferritina sérica",
+      "operador": null,
+      "p_confianza": 0.0,
+      "page": 1,
+      "quote_ok": false,
+      "requiere_revision": true,
+      "ucum": "ng/mL",
+      "unidad_cruda": "ng/mL",
+      "valor": null,
+      "valor_crudo": null
+    },
+    {
+      "alias_exacto": false,
+      "bbox": [
+        48,
+        320,
+        412,
+        342
+      ],
+      "clave": "vitamina_d",
+      "dataAbsentReason": null,
+      "loinc": "1989-3",
+      "motivo_revision": "cita_literal_no_verificada_en_ocr",
+      "nombre": "Vitamina D (25-OH)",
+      "operador": "=",
+      "p_confianza": 0.42,
+      "page": 1,
+      "quote_ok": false,
+      "requiere_revision": true,
+      "ucum": "ng/mL",
+      "unidad_cruda": "ng/mL",
+      "valor": 29.4,
+      "valor_crudo": "29.4"
+    }
+  ],
+  "documento_sha256": "6ac45a504164b9d3312e2d964b3ff30d5b21d251d9aa4f0b77bbf3b3f0199cf2",
+  "documento_sintetico": "scan_05_degradado_sintetico.pdf",
+  "estado": "requiere_revision",
+  "fallback_multimodal_activado": true,
+  "falsos_ceros": 0,
+  "fecha_emision": "2026-12-19",
+  "fecha_toma_muestra": "2026-12-18",
+  "politica_aplicada": "modelo_propone_script_verifica_humano_firma",
+  "schema_version": "1.0",
+  "tipo_artefacto": "lab_extraction_quarantine"
+}

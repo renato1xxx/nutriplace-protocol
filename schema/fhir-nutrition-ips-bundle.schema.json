@@ -1,0 +1,145 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:nutriplace:protocol:v1:fhir-nutrition-ips-bundle",
+  "title": "Perfil mínimo del Bundle IPS de nutrición clínica (FHIR R4 y perfil nacional)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["resourceType", "type", "timestamp", "entry"],
+  "properties": {
+    "resourceType": { "const": "Bundle" },
+    "id": { "type": "string", "maxLength": 64 },
+    "meta": { "type": "object" },
+    "identifier": { "type": "object" },
+    "type": { "const": "document" },
+    "timestamp": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\\.[0-9]{1,6})?Z$" },
+    "entry": { "type": "array", "minItems": 3, "maxItems": 500, "items": { "$ref": "#/$defs/entry" } }
+  },
+  "$defs": {
+    "entry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["resource"],
+      "properties": {
+        "fullUrl": { "type": "string", "maxLength": 500 },
+        "resource": {
+          "type": "object",
+          "required": ["resourceType"],
+          "properties": { "resourceType": { "type": "string", "minLength": 1, "maxLength": 64 } }
+        }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "resource": { "properties": { "resourceType": { "const": "Composition" } }, "required": ["resourceType"] } }, "required": ["resource"] },
+          "then": {
+            "properties": {
+              "resource": {
+                "required": ["status", "type", "date", "author", "title"],
+                "properties": {
+                  "type": {
+                    "type": "object",
+                    "required": ["coding"],
+                    "properties": {
+                      "coding": {
+                        "type": "array",
+                        "contains": {
+                          "type": "object",
+                          "required": ["system", "code"],
+                          "properties": { "system": { "const": "http://loinc.org" }, "code": { "const": "60591-5" } }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": { "properties": { "resource": { "properties": { "resourceType": { "const": "Patient" } }, "required": ["resourceType"] } }, "required": ["resource"] },
+          "then": {
+            "properties": {
+              "resource": { "required": ["identifier"], "properties": { "identifier": { "type": "array", "minItems": 1 } } }
+            }
+          }
+        },
+        {
+          "if": { "properties": { "resource": { "properties": { "resourceType": { "const": "Practitioner" } }, "required": ["resourceType"] } }, "required": ["resource"] },
+          "then": {
+            "properties": {
+              "resource": { "required": ["identifier"], "properties": { "identifier": { "type": "array", "minItems": 1 } } }
+            }
+          }
+        },
+        {
+          "if": { "properties": { "resource": { "properties": { "resourceType": { "const": "Observation" } }, "required": ["resourceType"] } }, "required": ["resource"] },
+          "then": {
+            "properties": {
+              "resource": {
+                "required": ["status", "code"],
+                "oneOf": [{ "required": ["valueQuantity"] }, { "required": ["dataAbsentReason"] }]
+              }
+            }
+          }
+        },
+        {
+          "if": { "properties": { "resource": { "properties": { "resourceType": { "const": "Provenance" } }, "required": ["resourceType"] } }, "required": ["resource"] },
+          "then": { "properties": { "resource": { "required": ["target", "agent", "recorded"] } } }
+        },
+        {
+          "if": { "properties": { "resource": { "properties": { "resourceType": { "const": "Consent" } }, "required": ["resourceType"] } }, "required": ["resource"] },
+          "then": { "properties": { "resource": { "required": ["status", "scope", "category"] } } }
+        }
+      ]
+    }
+  },
+  "allOf": [
+    {
+      "properties": {
+        "entry": {
+          "contains": {
+            "type": "object",
+            "required": ["resource"],
+            "properties": { "resource": { "type": "object", "required": ["resourceType"], "properties": { "resourceType": { "const": "Composition" } } } }
+          },
+          "minContains": 1
+        }
+      }
+    },
+    {
+      "properties": {
+        "entry": {
+          "contains": {
+            "type": "object",
+            "required": ["resource"],
+            "properties": { "resource": { "type": "object", "required": ["resourceType"], "properties": { "resourceType": { "const": "Patient" } } } }
+          },
+          "minContains": 1
+        }
+      }
+    },
+    {
+      "properties": {
+        "entry": {
+          "contains": {
+            "type": "object",
+            "required": ["resource"],
+            "properties": { "resource": { "type": "object", "required": ["resourceType"], "properties": { "resourceType": { "const": "Practitioner" } } } }
+          },
+          "minContains": 1
+        }
+      }
+    },
+    {
+      "properties": {
+        "entry": {
+          "contains": {
+            "type": "object",
+            "required": ["resource"],
+            "properties": { "resource": { "type": "object", "required": ["resourceType"], "properties": { "resourceType": { "const": "Observation" } } } }
+          },
+          "minContains": 1
+        }
+      }
+    }
+  ]
+}

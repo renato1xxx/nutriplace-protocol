@@ -1,0 +1,23 @@
+{
+  "issuer": "urn:nutriplace:protocol:v1:sandbox",
+  "keys": [
+    {
+      "alg": "ES256",
+      "crv": "P-256",
+      "kid": "sandbox-clinician-es256-01",
+      "kty": "EC",
+      "use": "sig",
+      "x": "f0RSrvvLDb_Cj4wmm4Hy9zO8xNdJ87inwcGkbcvgcGI",
+      "y": "ctESKKCN4l88osW8hlB6tyVzSbgm3A8uSHPL80XKq2U"
+    },
+    {
+      "alg": "ES256",
+      "crv": "P-256",
+      "kid": "sandbox-platform-es256-01",
+      "kty": "EC",
+      "use": "sig",
+      "x": "P41I5Ez6XCFDYMPN7EfVSjFZXELJF3rSldpAGdN-psg",
+      "y": "JBC6DC9Jbmf1CSGaSUNoiUwcGYoQKjQCAuBGmD7Su-U"
+    }
+  ]
+}

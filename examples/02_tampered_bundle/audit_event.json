@@ -1,0 +1,19 @@
+{
+  "access_channel": "external_shlink",
+  "actor_hash": "99ada2821c93a8cdaa10904b2a78f11525bc501481cf0448e28716c667e36128",
+  "actor_role": "clinician",
+  "alg_version": "es256-sha256-v1",
+  "consent_hash": "8a9b4fcc4ccb51c07ad606e7d0be93c315a6a58588f1544d9e7f6e09e18a553a",
+  "event_hash": "a066e47aba99c2fe9b82eecfb9bf9380ea9771d784844aef3649ff2674363e83",
+  "event_id": "cccccccc-cccc-4ccc-8ccc-cccccccccccc",
+  "institution_id": "clinica-sintetica-001",
+  "outcome": "allow",
+  "patient_hash_salted": "e26ce7a18ae91965777e564019c933c99720691f68c9e9809ae7f762235083e6",
+  "prev_event_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+  "purpose_of_use": "TREAT",
+  "scope_accessed": [
+    "nutrition"
+  ],
+  "seq": 1,
+  "timestamp_utc": "2026-12-21T15:00:00Z"
+}

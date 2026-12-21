@@ -1,0 +1,26 @@
+{
+  "alg_version": "es256-sha256-v1",
+  "anchor_id": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+  "anchor_root_sha256": "95719b2cb00d2b7230dd7d862313c7c3423e8f2606c50ebdb59fabba46b839cb",
+  "created_at_utc": "2026-12-21T15:00:00Z",
+  "leaf_domain_prefix": "00",
+  "ledger_type": "audit",
+  "manifest_version": 1,
+  "node_domain_prefix": "01",
+  "platform_key_fingerprint": "sha256:b525bd7bc226a369a6d79b1c1887cc76ff9700e764bd268ea0652e3ed4f7d480",
+  "platform_key_id": "sandbox-platform-es256-01",
+  "platform_signature": {
+    "algorithm": "es256-sha256-v1",
+    "key_id": "sandbox-platform-es256-01",
+    "signature": "oYJb7fAlFQwZbb/as4lRfSDamvOxYWVarsF14U2FIuCJI0oHmr8KsXEkGeKl3gFR0FHRXMvonNZcqyAJL+fE6A==",
+    "signed_at_utc": "2026-12-21T15:00:00Z"
+  },
+  "shards": [
+    {
+      "institution_id": "clinica-sintetica-001",
+      "leaf_count": 1,
+      "root_sha256": "b94c8b93a47cdb8e169d609667ea641f91f0f013c46373593d2f8958e1d2b087",
+      "window_utc": "2026-12-21T15"
+    }
+  ]
+}

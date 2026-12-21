@@ -1,0 +1,310 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:nutriplace:protocol:v1:bulk-import-record",
+  "title": "Registro normalizado de importación masiva histórica",
+  "description": "Registro normalizado producido por el migrador en flujo del Protocolo NutriPlace. Acepta NDJSON o FHIR Bulk Data de motores legados. Nivel 1: DocumentReference legado o PDF. Nivel 2: Bundle IPS con dataAbsentReason cuando no hay valor, nunca cero. Nivel 3: códigos LOINC, UCUM y CIE-10 más clinical_rule_ref obligatorio.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "record_version",
+    "import_id",
+    "operation",
+    "source_engine",
+    "source_format",
+    "source_record_id",
+    "source_record_sha256",
+    "conformity_level",
+    "patient_pseudonym_hash",
+    "domain",
+    "clinical_date_utc",
+    "fhir_resource_type",
+    "fhir_profile",
+    "fhir_resource",
+    "canonical_fhir_sha256",
+    "clinical_rule_ref",
+    "data_absent_reason_used",
+    "terminology",
+    "normalized_at_utc"
+  ],
+  "properties": {
+    "record_version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "import_id": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+    },
+    "operation": {
+      "type": "string",
+      "enum": [
+        "historical_import"
+      ]
+    },
+    "source_engine": {
+      "type": "string",
+      "enum": [
+        "oracle",
+        "sqlserver",
+        "informix",
+        "postgres",
+        "his_proprietary",
+        "pdf_archive",
+        "fhir_bulk"
+      ]
+    },
+    "source_format": {
+      "type": "string",
+      "enum": [
+        "ndjson",
+        "fhir_bulk"
+      ]
+    },
+    "source_record_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 300
+    },
+    "source_record_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "conformity_level": {
+      "type": "integer",
+      "enum": [
+        1,
+        2,
+        3
+      ]
+    },
+    "patient_pseudonym_hash": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "domain": {
+      "type": "string",
+      "enum": [
+        "nutrition",
+        "general_medicine",
+        "laboratory",
+        "mental_health",
+        "other"
+      ]
+    },
+    "clinical_date_utc": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\\.[0-9]{1,6})?Z$"
+    },
+    "fhir_resource_type": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "pattern": "^[A-Z][A-Za-z]+$"
+    },
+    "fhir_profile": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "maxLength": 300
+    },
+    "fhir_resource": {
+      "type": "object",
+      "required": [
+        "resourceType"
+      ],
+      "properties": {
+        "resourceType": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[A-Z][A-Za-z]+$"
+        }
+      }
+    },
+    "canonical_fhir_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "clinical_rule_ref": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "additionalProperties": false,
+      "required": [
+        "rule_id",
+        "rule_version"
+      ],
+      "properties": {
+        "rule_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "rule_version": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "rule_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      }
+    },
+    "data_absent_reason_used": {
+      "type": "boolean"
+    },
+    "terminology": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "loinc",
+        "ucum",
+        "icd10"
+      ],
+      "properties": {
+        "loinc": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 60
+          }
+        },
+        "ucum": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 60
+          }
+        },
+        "icd10": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 60
+          }
+        }
+      }
+    },
+    "normalized_at_utc": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\\.[0-9]{1,6})?Z$"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "conformity_level": {
+            "const": 1
+          }
+        },
+        "required": [
+          "conformity_level"
+        ]
+      },
+      "then": {
+        "properties": {
+          "fhir_resource_type": {
+            "const": "DocumentReference"
+          },
+          "fhir_resource": {
+            "properties": {
+              "resourceType": {
+                "const": "DocumentReference"
+              }
+            }
+          },
+          "clinical_rule_ref": {
+            "type": "null"
+          },
+          "data_absent_reason_used": {
+            "const": false
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "conformity_level": {
+            "const": 2
+          }
+        },
+        "required": [
+          "conformity_level"
+        ]
+      },
+      "then": {
+        "properties": {
+          "fhir_resource_type": {
+            "const": "Bundle"
+          },
+          "fhir_resource": {
+            "properties": {
+              "resourceType": {
+                "const": "Bundle"
+              },
+              "type": {
+                "const": "document"
+              }
+            },
+            "required": [
+              "type"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "conformity_level": {
+            "const": 3
+          }
+        },
+        "required": [
+          "conformity_level"
+        ]
+      },
+      "then": {
+        "properties": {
+          "fhir_resource_type": {
+            "const": "Bundle"
+          },
+          "fhir_resource": {
+            "properties": {
+              "resourceType": {
+                "const": "Bundle"
+              }
+            }
+          },
+          "clinical_rule_ref": {
+            "type": "object"
+          },
+          "terminology": {
+            "properties": {
+              "loinc": {
+                "minItems": 1
+              },
+              "ucum": {
+                "minItems": 1
+              },
+              "icd10": {
+                "minItems": 1
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,370 @@
+{
+  "entry": [
+    {
+      "fullUrl": "urn:uuid:21a8941d-bd25-5c63-91d2-7e335d751150",
+      "resource": {
+        "author": [
+          {
+            "reference": "Practitioner/prof-sint-001"
+          }
+        ],
+        "date": "2026-12-21T15:00:00Z",
+        "id": "comp-ips-nutricion-001",
+        "identifier": {
+          "system": "urn:nutriplace:protocolo:v1:identificador:ips",
+          "value": "IPS-comp-ips-nutricion-001-SINT"
+        },
+        "meta": {
+          "lastUpdated": "2026-12-21T15:00:00Z",
+          "profile": [
+            "urn:nutriplace:protocolo:v1:perfil:CompositionIpsNutricion"
+          ],
+          "versionId": "1"
+        },
+        "resourceType": "Composition",
+        "section": [
+          {
+            "entry": [
+              {
+                "reference": "Observation/obs-glucosa-sint-001"
+              },
+              {
+                "reference": "Observation/obs-ldl-sint-001"
+              }
+            ],
+            "title": "Bioquímica sanguínea (glucosa y perfil lipídico)"
+          }
+        ],
+        "status": "final",
+        "subject": {
+          "reference": "Patient/pac-sint-001"
+        },
+        "title": "Resumen Internacional del Paciente (IPS) - Nutrición clínica",
+        "type": {
+          "coding": [
+            {
+              "code": "60591-5",
+              "display": "Patient summary Document",
+              "system": "http://loinc.org"
+            }
+          ],
+          "text": "Resumen Internacional del Paciente (IPS)"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:a165df00-a9b4-5d48-9c54-b618afdecdad",
+      "resource": {
+        "active": true,
+        "birthDate": "1992-05-14",
+        "gender": "female",
+        "id": "pac-sint-001",
+        "identifier": [
+          {
+            "system": "urn:nutriplace:protocolo:v1:documento:dni-sintetico",
+            "type": {
+              "coding": [
+                {
+                  "code": "NN",
+                  "display": "Documento Nacional de Identidad (sintético)",
+                  "system": "http://terminology.hl7.org/CodeSystem/v2-0203"
+                }
+              ],
+              "text": "Documento Nacional de Identidad sintético"
+            },
+            "use": "official",
+            "value": "00000001"
+          }
+        ],
+        "meta": {
+          "lastUpdated": "2026-12-21T15:00:00Z",
+          "profile": [
+            "https://dyaku.minsa.gob.pe/guides/StructureDefinition/PacientePe"
+          ],
+          "versionId": "1"
+        },
+        "name": [
+          {
+            "family": "Ejemplo",
+            "given": [
+              "Paciente"
+            ],
+            "text": "Paciente Sintético de Ejemplo",
+            "use": "official"
+          }
+        ],
+        "resourceType": "Patient"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:cbed7a47-5159-592d-a7a9-52b0e23d9bf6",
+      "resource": {
+        "active": true,
+        "gender": "female",
+        "id": "prof-sint-001",
+        "identifier": [
+          {
+            "system": "urn:nutriplace:protocolo:v1:colegiatura:cnp-sintetica",
+            "type": {
+              "coding": [
+                {
+                  "code": "CNP",
+                  "display": "Colegio de Nutricionistas del Perú (sintético)",
+                  "system": "urn:nutriplace:protocolo:v1:colegiatura:cnp-sintetica"
+                }
+              ],
+              "text": "Colegiatura profesional sintética"
+            },
+            "use": "official",
+            "value": "CNP-000001"
+          }
+        ],
+        "meta": {
+          "lastUpdated": "2026-12-21T15:00:00Z",
+          "profile": [
+            "urn:nutriplace:protocolo:v1:perfil:PractitionerNutricionPe"
+          ],
+          "versionId": "1"
+        },
+        "name": [
+          {
+            "family": "Ejemplo",
+            "given": [
+              "Profesional"
+            ],
+            "text": "Profesional Sintética de Ejemplo",
+            "use": "official"
+          }
+        ],
+        "qualification": [
+          {
+            "code": {
+              "coding": [
+                {
+                  "code": "nutricionista",
+                  "display": "Nutricionista",
+                  "system": "urn:nutriplace:protocolo:v1:perfil:PractitionerNutricionPe"
+                }
+              ],
+              "text": "Nutricionista clínica (sintética)"
+            },
+            "identifier": [
+              {
+                "system": "urn:nutriplace:protocolo:v1:colegiatura:cnp-sintetica",
+                "type": {
+                  "coding": [
+                    {
+                      "code": "CNP",
+                      "display": "Colegio de Nutricionistas del Perú (sintético)",
+                      "system": "urn:nutriplace:protocolo:v1:colegiatura:cnp-sintetica"
+                    }
+                  ],
+                  "text": "Colegiatura profesional sintética"
+                },
+                "use": "official",
+                "value": "CNP-000001"
+              }
+            ]
+          }
+        ],
+        "resourceType": "Practitioner"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:4d82af2c-900b-5fbf-ac3d-fa012f5d7f9a",
+      "resource": {
+        "category": [
+          {
+            "coding": [
+              {
+                "code": "laboratory",
+                "display": "laboratory",
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "code": "2345-7",
+              "display": "Glucosa en suero o plasma",
+              "system": "http://loinc.org"
+            }
+          ],
+          "text": "Glucosa en suero o plasma"
+        },
+        "effectiveDateTime": "2026-12-21T15:00:00Z",
+        "extension": [
+          {
+            "url": "urn:nutriplace:protocolo:v1:StructureDefinition:origen-valor",
+            "valueCode": "medido_por_profesional"
+          }
+        ],
+        "id": "obs-glucosa-sint-001",
+        "issued": "2026-12-21T15:00:00Z",
+        "meta": {
+          "lastUpdated": "2026-12-21T15:00:00Z",
+          "profile": [
+            "urn:nutriplace:protocolo:v1:perfil:ObservationNutricion"
+          ],
+          "versionId": "1"
+        },
+        "performer": [
+          {
+            "reference": "Practitioner/prof-sint-001"
+          }
+        ],
+        "resourceType": "Observation",
+        "status": "final",
+        "subject": {
+          "reference": "Patient/pac-sint-001"
+        },
+        "valueQuantity": {
+          "code": "mg/dL",
+          "system": "http://unitsofmeasure.org",
+          "unit": "mg/dL",
+          "value": 93.0
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:7f3a928f-1e1d-51a3-8063-2618725d5b7b",
+      "resource": {
+        "category": [
+          {
+            "coding": [
+              {
+                "code": "laboratory",
+                "display": "laboratory",
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "code": "2089-1",
+              "display": "Colesterol LDL calculado",
+              "system": "http://loinc.org"
+            }
+          ],
+          "text": "Colesterol LDL calculado"
+        },
+        "dataAbsentReason": {
+          "coding": [
+            {
+              "code": "not-performed",
+              "display": "No realizado",
+              "system": "http://terminology.hl7.org/CodeSystem/data-absent-reason"
+            }
+          ],
+          "text": "Medición no realizada en esta visita"
+        },
+        "effectiveDateTime": "2026-12-21T15:00:00Z",
+        "extension": [
+          {
+            "url": "urn:nutriplace:protocolo:v1:StructureDefinition:origen-valor",
+            "valueCode": "medido_por_profesional"
+          }
+        ],
+        "id": "obs-ldl-sint-001",
+        "issued": "2026-12-21T15:00:00Z",
+        "meta": {
+          "lastUpdated": "2026-12-21T15:00:00Z",
+          "profile": [
+            "urn:nutriplace:protocolo:v1:perfil:ObservationNutricion"
+          ],
+          "versionId": "1"
+        },
+        "performer": [
+          {
+            "reference": "Practitioner/prof-sint-001"
+          }
+        ],
+        "resourceType": "Observation",
+        "status": "final",
+        "subject": {
+          "reference": "Patient/pac-sint-001"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:6c942a49-67d3-567d-b633-d8eed7a46036",
+      "resource": {
+        "activity": {
+          "coding": [
+            {
+              "code": "creacion-registro-clinico",
+              "display": "Creación de registro clínico",
+              "system": "urn:nutriplace:protocolo:v1:CodeSystem:firma-clinica"
+            }
+          ]
+        },
+        "agent": [
+          {
+            "who": {
+              "reference": "Practitioner/prof-sint-001"
+            }
+          }
+        ],
+        "extension": [
+          {
+            "url": "urn:nutriplace:protocol:v1:canonical-fhir-sha256",
+            "valueString": "c14322ce3a763fb4d5bf4a9e9e0a381564db57fc6e293ea087894a80377e448e"
+          },
+          {
+            "url": "urn:nutriplace:protocol:v1:key-id",
+            "valueString": "sandbox-clinician-es256-01"
+          }
+        ],
+        "id": "prov-glucosa-sint-001",
+        "meta": {
+          "lastUpdated": "2026-12-21T15:00:00Z",
+          "profile": [
+            "urn:nutriplace:protocolo:v1:perfil:ProvenanceNutricion"
+          ],
+          "versionId": "1"
+        },
+        "recorded": "2026-12-21T15:00:00Z",
+        "resourceType": "Provenance",
+        "signature": [
+          {
+            "data": "Q08jIgcSKY1VdmPz4wGFJtrpwTHi+ASP9u6sUE5QASf5P3a/Tg7wscLuxdZxyvHchlOhk0PPzffaRtWMcZq5sg==",
+            "sigFormat": "application/octet-stream",
+            "targetFormat": "application/fhir+json",
+            "type": [
+              {
+                "code": "1.2.840.10065.1.12.1.1",
+                "system": "urn:iso-astm:E1762-95:2013"
+              }
+            ],
+            "when": "2026-12-21T15:00:00Z",
+            "who": {
+              "reference": "Practitioner/prof-sint-001"
+            }
+          }
+        ],
+        "target": [
+          {
+            "reference": "Observation/obs-glucosa-sint-001"
+          }
+        ]
+      }
+    }
+  ],
+  "id": "bundle-ips-sandbox-001",
+  "identifier": {
+    "system": "urn:nutriplace:protocolo:v1:identificador:ips",
+    "value": "IPS-bundle-ips-sandbox-001-SINT"
+  },
+  "meta": {
+    "profile": [
+      "urn:nutriplace:protocolo:v1:perfil:BundleIpsNutricion"
+    ]
+  },
+  "resourceType": "Bundle",
+  "timestamp": "2026-12-21T15:00:00Z",
+  "type": "document"
+}

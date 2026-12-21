@@ -1,0 +1,15 @@
+[project]
+name = "nutriplace-protocol"
+version = "1.0.0"
+description = "Open specification, reference implementation, offline verifier, and synthetic sandbox for the NutriPlace Clinical Record Protocol v1.0."
+readme = "README.md"
+license = { text = "Apache-2.0" }
+requires-python = ">=3.11"
+dependencies = [
+    "cryptography>=42.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "jsonschema>=4.18",
+]

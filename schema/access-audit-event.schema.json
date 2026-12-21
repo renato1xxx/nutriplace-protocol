@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:nutriplace:protocol:v1:access-audit-event",
+  "title": "Evento de auditoría de acceso minimizado (Registro B)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "seq",
+    "event_id",
+    "timestamp_utc",
+    "actor_hash",
+    "actor_role",
+    "institution_id",
+    "patient_hash_salted",
+    "consent_hash",
+    "purpose_of_use",
+    "access_channel",
+    "scope_accessed",
+    "outcome",
+    "prev_event_hash",
+    "event_hash",
+    "alg_version"
+  ],
+  "properties": {
+    "seq": { "type": "integer", "minimum": 1 },
+    "event_id": { "type": "string", "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$" },
+    "timestamp_utc": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\\.[0-9]{1,6})?Z$" },
+    "actor_hash": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "actor_role": {
+      "type": "string",
+      "enum": ["professional", "patient", "platform_service", "external_recipient", "emergency_responder", "auditor"]
+    },
+    "institution_id": { "type": "string", "minLength": 1, "maxLength": 120 },
+    "patient_hash_salted": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "consent_hash": { "type": ["string", "null"], "pattern": "^[0-9a-f]{64}$" },
+    "purpose_of_use": {
+      "type": "string",
+      "enum": ["treatment", "payment", "operations", "research", "emergency", "portability", "audit", "patient_access"]
+    },
+    "access_channel": { "type": "string", "enum": ["app", "shl_qr", "break_glass", "api"] },
+    "scope_accessed": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 50,
+      "uniqueItems": true,
+      "items": { "type": "string", "minLength": 1, "maxLength": 120 }
+    },
+    "outcome": { "type": "string", "enum": ["success", "denied", "error", "expired", "revoked"] },
+    "prev_event_hash": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "event_hash": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "alg_version": { "type": "string", "enum": ["ed25519-sha256-v1","es256-sha256-v1","ml-dsa-65-sha3-256-v2"] }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "access_channel": { "const": "break_glass" } }, "required": ["access_channel"] },
+      "then": {
+        "properties": {
+          "purpose_of_use": { "const": "emergency" },
+          "consent_hash": { "type": "null" }
+        }
+      }
+    },
+    {
+      "if": { "properties": { "access_channel": { "enum": ["app", "shl_qr", "api"] } }, "required": ["access_channel"] },
+      "then": { "properties": { "consent_hash": { "type": "string" } } }
+    }
+  ]
+}

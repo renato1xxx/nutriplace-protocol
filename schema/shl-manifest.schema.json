@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:nutriplace:protocol:v1:shl-manifest",
+  "title": "Manifiesto de enlace portable SMART Health Link",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["url", "exp", "flag", "label", "scope", "revoked", "passcode_required", "jwks_issuer_url"],
+  "properties": {
+    "url": { "type": "string", "minLength": 9, "maxLength": 500, "pattern": "^https://[^\\s]+$" },
+    "exp": { "type": "integer", "minimum": 0 },
+    "flag": { "type": "string", "maxLength": 8, "pattern": "^[A-Z]*$" },
+    "label": { "type": "string", "minLength": 1, "maxLength": 200 },
+    "scope": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 40,
+      "uniqueItems": true,
+      "items": { "type": "string", "minLength": 2, "maxLength": 40, "pattern": "^[a-z][a-z0-9_]*$" }
+    },
+    "revoked": { "type": "boolean" },
+    "passcode_required": { "type": "boolean" },
+    "jwks_issuer_url": { "type": "string", "const": "https://nutriplace.io/.well-known/jwks.json" }
+  }
+}
